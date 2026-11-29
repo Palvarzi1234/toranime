@@ -1,1 +1,16 @@
-
+name: Laporkan kesalahan
+description: Data atau tulisan yang keliru
+title: "[Koreksi] "
+body:
+  - type: input
+    id: halaman
+    attributes:
+      label: Tautan halaman
+    validations:
+      required: true
+  - type: textarea
+    id: isi
+    attributes:
+      label: Apa yang salah dan apa yang benar?
+    validations:
+      required: true

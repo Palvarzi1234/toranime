@@ -1,0 +1,15 @@
+name: Minta halaman anime
+description: Minta dibuatkan halaman wiki
+title: "[Halaman] "
+body:
+  - type: input
+    id: judul
+    attributes:
+      label: Judul anime
+    validations:
+      required: true
+  - type: input
+    id: kode
+    attributes:
+      label: Kode di indeks
+      placeholder: m1535
