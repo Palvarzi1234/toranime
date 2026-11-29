@@ -1,0 +1,22 @@
+name: Perbarui halaman
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: perbarui
+jobs:
+  buat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/uji.py
+      - run: curl -fL --retry 3 -o "$RUNNER_TEMP/anime.json" https://github.com/manami-project/anime-offline-database/releases/latest/download/anime-offline-database-minified.json
+      - run: python3 scripts/buat.py "$RUNNER_TEMP/anime.json"
+      - name: Simpan perubahan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add anime indeks
+          git diff --cached --quiet || git commit -m "Perbarui halaman dari data manami"
+          git push

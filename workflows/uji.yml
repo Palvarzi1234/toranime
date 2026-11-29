@@ -1,1 +1,10 @@
-
+name: Uji
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/uji.py
